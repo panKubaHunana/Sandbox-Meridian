@@ -1,0 +1,83 @@
+name: Srovnání sandboxu s Meridianem
+
+# Každých 30 minut (a ručně) zkopíruje webovou část Meridianu z main repa Meridian-407 do app/
+# a po vydání schváleného návrhu (tag vX.Y.Z v Meridian-407) smaže složku navrh/.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stažení Meridianu (main)
+        run: git clone --depth 1 https://github.com/panKubaHunana/Meridian-407.git /tmp/meridian
+
+      - name: Kopie aplikace a návrh
+        id: s
+        run: |
+          set -e
+          MV=$(jq -r .version /tmp/meridian/version.json)
+          OLD=$(jq -r .version app/version.json 2>/dev/null || echo 0)
+          cp -r app /tmp/stare
+          tools/kopie-aplikace.sh /tmp/meridian app
+          CHANGED=no
+          diff -rq /tmp/stare app >/dev/null || CHANGED=yes
+          # Vydaný návrh (tag ≥ verze návrhu) → pryč
+          if [ -f navrh/proposal.json ]; then
+            PV=$(jq -r .version navrh/proposal.json)
+            TAG=$(git ls-remote --tags --refs https://github.com/panKubaHunana/Meridian-407.git | sed 's#.*refs/tags/##' | grep -E '^v?[0-9]+(\.[0-9]+)*$' | sed 's/^v//' | sort -V | tail -1)
+            echo "Návrh $PV, vydáno $TAG"
+            if [ -n "$TAG" ] && [ "$(printf '%s\n%s\n' "$PV" "$TAG" | sort -V | tail -1)" = "$TAG" ]; then rm -rf navrh; CHANGED=yes; fi
+          fi
+          if [ "$CHANGED" = no ]; then echo "Beze změny."; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Verze sandboxu = verze Meridianu; při stejné verzi jen vyšší sestavení
+          python3 - "$MV" "$OLD" <<'PY'
+          import json, sys, re, datetime
+          mv, old = sys.argv[1], sys.argv[2]
+          v = json.load(open('version.json'))
+          if mv != v.get('version'):
+              mnotes = json.load(open('app/version.json')).get('notes', [])
+              v.update(version=mv, build=1, notes=mnotes)
+          else:
+              v['build'] = int(v.get('build', 1)) + 1
+              v['notes'] = ['Sandbox: srovnáno s Meridianem ' + mv + ' na GitHubu']
+          v['date'] = datetime.date.today().isoformat()
+          json.dump(v, open('version.json', 'w'), ensure_ascii=False, indent=2)
+          s = open('sandbox.js', encoding='utf-8').read()
+          s = re.sub(r"const SBX_VERSION = '[^']*'", f"const SBX_VERSION = '{v['version']}'", s)
+          s = re.sub(r"const SBX_BUILD = \d+", f"const SBX_BUILD = {v['build']}", s)
+          open('sandbox.js', 'w', encoding='utf-8').write(s)
+          w = open('sw.js', encoding='utf-8').read()
+          w = re.sub(r"const CACHE = '[^']*'", f"const CACHE = 'msbx-shell-{v['version']}-b{v['build']}'", w)
+          open('sw.js', 'w', encoding='utf-8').write(w)
+          print('Sandbox', v['version'], 'sestavení', v['build'])
+          PY
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+          echo "ver=$(jq -r '.version + " (sestavení " + (.build|tostring) + ")"' version.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Uložení
+        if: steps.s.outputs.go == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Sandbox ${{ steps.s.outputs.ver }} – srovnáno s Meridianem"
+          git push
+
+      - name: Zveřejnění na GitHub Pages
+        if: steps.s.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
