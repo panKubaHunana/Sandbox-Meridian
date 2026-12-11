@@ -1,12 +1,12 @@
 {
   "app": "Meridian",
-  "version": "4.6.0",
+  "version": "5.0.0",
   "date": "2026-12-11",
   "notes": [
-    "Kniha jízd: km se počítají i na pozadí (Mapy.com, YouTube Music) a jízdy jdou i bez OBD – podle zapnutí rádia a GPS",
-    "Kniha jízd: místo souřadnic název místa (obec, ulice), průměrná rychlost a tlačítko Ukončit jízdu",
-    "Kniha jízd: účel jízdy soukromá / služební a poznámka – klepni na jízdu; účel jde i do Excelu",
-    "Tankování: „Tankoval jsi?“ – když auto stojí minutu u čerpací stanice, nabídne zápis; cena jde zadat i za litr",
-    "Servis: hlídání data (STK, roční prohlídka) – měsíc předem se dlaždice zbarví"
+    "Hudba: okno i widget ovládají skutečný přehrávač – jednou povol přístup k oznámením (okno Hudba › klepni na text)",
+    "Rychlá volba a playlisty YouTube Music: kontakty z telefonu, playlist přidáš přes Sdílet → Meridian",
+    "Navigace: Domů, Práce, pumpa a parkoviště otevřou Mapy.com s trasou (adresy v Nastavení › Chování aplikace)",
+    "Klimatizace: stav z CAN boxu jen zobrazuje, ovládání zatím není; kontrola vozu sama po nastartování",
+    "Nastavení: start s rádiem, první plocha a zavírání oken fungují – vše zatím neověřeno v autě"
   ]
 }
