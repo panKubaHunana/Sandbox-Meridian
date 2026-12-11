@@ -1,10 +1,12 @@
 {
-  "version": "4.5.0",
-  "date": "2026-12-10",
+  "version": "4.6.0",
+  "date": "2026-12-11",
   "build": 1,
   "notes": [
-    "Sandbox: Meridian v rámečku rádia 768 × 1024 s lištami výrobce, okno aplikace 768 × 710 jako v autě",
-    "Sandbox: Odeslat změny – úkol na GitHubu se seznamem změn proti výchozímu stavu",
-    "Sandbox: Návrhy ke schválení – Schválit a nahrát sestaví APK a rádio nabídne aktualizaci"
+    "Kniha jízd: km se počítají i na pozadí (Mapy.com, YouTube Music) a jízdy jdou i bez OBD – podle zapnutí rádia a GPS",
+    "Kniha jízd: místo souřadnic název místa (obec, ulice), průměrná rychlost a tlačítko Ukončit jízdu",
+    "Kniha jízd: účel jízdy soukromá / služební a poznámka – klepni na jízdu; účel jde i do Excelu",
+    "Tankování: „Tankoval jsi?“ – když auto stojí minutu u čerpací stanice, nabídne zápis; cena jde zadat i za litr",
+    "Servis: hlídání data (STK, roční prohlídka) – měsíc předem se dlaždice zbarví"
   ]
 }
