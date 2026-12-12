@@ -1,11 +1,12 @@
 {
   "version": "5.3.1",
   "branch": "navrh-5.3.1",
-  "title": "Úpravy Domů: hodiny a počasí, zelená rychlá volba",
-  "created": "2026-12-12T06:12:19+00:00",
+  "title": "Úpravy Domů: hodiny a počasí, zelená rychlá volba, hlasový asistent",
+  "created": "2026-12-12T06:19:07+00:00",
   "notes": [
     "Domů: místo panelu Jízda jsou hodiny a počasí, rychloměr ukazuje větší rychlost a limit",
     "Domů: rychlá volba vlevo je celá zelená",
+    "Domů: místo tlačítka Klimatizace je Hlasový asistent (klimatizaci dál ovládáš na spodní liště rádia)",
     "Domů: pět tlačítek dole je o kousek menší, panely jsou vyšší"
   ]
 }
