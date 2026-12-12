@@ -2,7 +2,7 @@
   "version": "5.4.2",
   "branch": "navrh-5.4.2",
   "title": "Klimatizace jen zobrazení",
-  "created": "2026-12-12T12:04:39+00:00",
+  "created": "2026-12-12T12:06:15+00:00",
   "notes": [
     "Klimatizace: tlačítko Ovládat v rádiu zrušeno – klimatizaci ovládáš tlačítky pod rádiem, Meridian ukazuje její stav z CAN boxu",
     "Záznam rámců: nové značky pro klimatizaci (A/C, teplota, ventilátor, recirkulace, AUTO, zadní sklo)",
