@@ -1,11 +1,11 @@
 {
-  "version": "5.3.0",
+  "version": "5.3.1",
   "date": "2026-12-12",
-  "build": 2,
+  "build": 1,
   "notes": [
-    "Domů: nové rozložení podle tvého náčrtu – rychloměr s hodinami, panel Jízda, Model 407 a rychlá volba vlevo",
-    "Horní lišta: vlastní lišta Meridianu se 6 tlačítky (Aplikace, Domů, předchozí a další skladba, Nastavení Androidu, Zpět) v barvě pozadí obrazovek",
-    "Aplikace: nové okno se seznamem aplikací rádia, otevře ho tlačítko vlevo na horní liště",
-    "Plochy: všechny plochy jsou odemčené – widgety jde přidat a přesouvat všude (podržet prst na ploše)"
+    "Domů: rychlá volba, rychloměr, hodiny s počasím a Model 407 jsou widgety – přesuneš, zvětšíš, odebereš nebo přidáš je sám (Upravit plochu)",
+    "Horní lišta: nový černý vzhled s chromovými tlačítky, 4 vlevo a 2 vpravo",
+    "Domů: místo panelu Jízda hodiny s počasím, rychlá volba je celá zelená",
+    "Domů: místo tlačítka Klimatizace je Hlasový asistent (klimatizaci dál ovládáš na spodní liště rádia)"
   ]
 }
