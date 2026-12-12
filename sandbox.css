@@ -39,6 +39,19 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:'Robo
 #topbar .mdk::after{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#24292F,#0E1114);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
 #topbar .mdk:active::before{opacity:1;box-shadow:0 0 22px var(--c)}
 #topbar .mdk svg{position:relative;z-index:1;width:34px;height:34px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 60%,transparent))}
+/* 5.3.1: lišta Meridianu v černém provedení (Jakub 12. 12.) – tmavý zaoblený panel, tlačítka s chromovým rámečkem, bílé ikony; 4 vlevo, 2 vpravo */
+#topbar.v531{background:linear-gradient(#0A0D12,#030405)!important}
+#topbar.v531 .mbar{position:absolute;left:8px;top:8px;right:8px;bottom:8px;height:auto;display:block;padding:0;border-radius:30px;
+  background:linear-gradient(180deg,#182030 0%,#0C111A 52%,#05070B 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 0 1px rgba(255,255,255,.04),0 6px 18px rgba(0,0,0,.6)}
+#topbar.v531 .mdk{position:absolute;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;color:#F3F5F7;
+  background:conic-gradient(from 200deg,#ECEFF2,#7A8088 16%,#F7F8FA 32%,#5A6068 50%,#DCE0E4 66%,#7E848C 83%,#ECEFF2);box-shadow:0 6px 14px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.85)}
+#topbar.v531 .mdk::before{inset:5px;border:0;opacity:1;background:#020304;box-shadow:inset 0 1px 2px rgba(0,0,0,.9)}
+#topbar.v531 .mdk::after{inset:8px;background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,0) 48%),radial-gradient(circle at 50% 28%,#2C323A,#0B0D10 64%,#040506);box-shadow:inset 0 -2px 6px rgba(0,0,0,.7)}
+#topbar.v531 .mdk:active::after{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.02) 48%),radial-gradient(circle at 50% 28%,#3C434D,#15181C 64%,#08090B)}
+#topbar.v531 .mdk:active::before{box-shadow:0 0 14px rgba(255,255,255,.45)}
+#topbar.v531 .mdk svg{width:32px;height:32px;filter:drop-shadow(0 0 4px rgba(255,255,255,.3))}
+#topbar.v531 .mdk:nth-child(1){left:56px}#topbar.v531 .mdk:nth-child(2){left:152px}#topbar.v531 .mdk:nth-child(3){left:248px}
+#topbar.v531 .mdk:nth-child(4){left:344px}#topbar.v531 .mdk:nth-child(5){left:600px}#topbar.v531 .mdk:nth-child(6){left:696px}
 #bottombar{position:absolute;left:0;bottom:0;width:768px;height:154px;background:linear-gradient(#e4e6ea,#d4d6db);overflow:hidden;color:#7b8089}
 #radio.nobars #topbar,#radio.nobars #bottombar{display:none}
 #bottombar .tab{position:absolute;left:50%;top:0;width:110px;height:20px;margin-left:-55px;border-radius:0 0 14px 14px;background:#eceef1;box-shadow:0 1px 2px rgba(0,0,0,.15);display:flex;justify-content:center;align-items:center;font-size:12px;color:#777}
