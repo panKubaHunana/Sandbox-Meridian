@@ -3,7 +3,7 @@
    lišta sandboxu, odeslání změn Claudovi, aktualizace a schválení návrhu. Vzor: Sandbox Dash 407. */
 
 const SBX_VERSION = '5.4.1';   // vždy stejné číslo jako Meridian v rádiu
-const SBX_BUILD = 1;           // skryté sestavení: zvýšit při změně jen v sandboxu (spolu s build ve version.json)
+const SBX_BUILD = 2;           // skryté sestavení: zvýšit při změně jen v sandboxu (spolu s build ve version.json)
 const SANDBOX_REPO = 'panKubaHunana/Sandbox-Meridian';
 const RADIO_REPO = 'panKubaHunana/Meridian-407';
 const SCREEN_W = 768, SCREEN_H = 1024, WIN_H = 710, TOP_BAR = 160, BOTTOM_BAR = 154;
@@ -65,7 +65,7 @@ function renderMeridianBar(tb) {
     };
   }
   const M = api(), bg = (M && M.set && M.set().bg) || 'kov';
-  tb.className = 'mb-' + bg + (cmpVer(appVer, '5.3.1') >= 0 ? ' v531' : ''); // 5.3.1: černá lišta s chromovými tlačítky (4 vlevo, 2 vpravo)
+  tb.className = 'mb-' + bg + (cmpVer(appVer, '5.3.1') >= 0 ? ' v531' : '') + (cmpVer(appVer, '5.4.2') >= 0 ? ' v542' : ''); // 5.4.2: 6 tlačítek rovnoměrně // 5.3.1: černá lišta s chromovými tlačítky (4 vlevo, 2 vpravo)
   if (bg === 'kov') tb.style.backgroundImage = `linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,0)),url(${APP_DIR}assets/wallpaper.jpg)`; else tb.style.backgroundImage = '';
 }
 function renderBars() {

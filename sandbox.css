@@ -52,6 +52,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:'Robo
 #topbar.v531 .mdk svg{width:32px;height:32px;filter:drop-shadow(0 0 4px rgba(255,255,255,.3))}
 #topbar.v531 .mdk:nth-child(1){left:56px}#topbar.v531 .mdk:nth-child(2){left:152px}#topbar.v531 .mdk:nth-child(3){left:248px}
 #topbar.v531 .mdk:nth-child(4){left:344px}#topbar.v531 .mdk:nth-child(5){left:600px}#topbar.v531 .mdk:nth-child(6){left:696px}
+/* 5.4.2 (Jakub 12. 12.): všech 6 tlačítek rovnoměrně po celé šířce (středy 64 + 128 × i, jako BarView v rádiu) */
+#topbar.v542 .mdk:nth-child(2){left:184px}#topbar.v542 .mdk:nth-child(3){left:312px}#topbar.v542 .mdk:nth-child(4){left:440px}#topbar.v542 .mdk:nth-child(5){left:568px}
 #bottombar{position:absolute;left:0;bottom:0;width:768px;height:154px;background:linear-gradient(#e4e6ea,#d4d6db);overflow:hidden;color:#7b8089}
 #radio.nobars #topbar,#radio.nobars #bottombar{display:none}
 #bottombar .tab{position:absolute;left:50%;top:0;width:110px;height:20px;margin-left:-55px;border-radius:0 0 14px 14px;background:#eceef1;box-shadow:0 1px 2px rgba(0,0,0,.15);display:flex;justify-content:center;align-items:center;font-size:12px;color:#777}
