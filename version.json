@@ -1,12 +1,12 @@
 {
-  "version": "5.4.1",
+  "version": "6.0.0",
   "date": "2026-12-12",
-  "build": 2,
+  "build": 1,
   "notes": [
-    "Sandbox: horní lišta Meridianu od návrhu 5.4.2 se 6 tlačítky rovnoměrně po celé šířce",
-    "Telefon: hovory přes SIM rádia mají obrazovku hovoru Meridianu – délka hovoru, červené sluchátko, přijetí příchozího a klávesnice",
-    "Horní lišta: stav a tlačítko Zapnout v Nastavení › Chování aplikace, lišta se sama znovu spustí, když ji rádio vypne",
-    "Plochy: plynulejší přechod mezi plochami",
-    "Klimatizace a CAN box: výběr aplikace s tlačítkem Zkusit, značky do záznamu rámců, záznam se uloží bez sdílení"
+    "Navigace: vypínač otevře Mapy.com (nebo jinou navigaci z Nastavení) v plovoucím okně přes plochu – stejně jako v Dashi",
+    "Klimatizace: Meridian ukazuje stav z CAN boxu, ovládáš ji tlačítky pod rádiem (tlačítko Ovládat v rádiu zrušeno)",
+    "Počasí: načte se i bez aktuálního GPS podle poslední známé polohy, při chybě ukáže důvod a zkusí to znovu",
+    "Hlasitost: posuvník v rychlé nabídce ukazuje skutečnou hlasitost rádia a řekne, když ji rádio nepřijme",
+    "Plynulost: katalog widgetů se vykreslí celý, skryté plochy se neobnovují a animace běží jen na aktuální ploše"
   ]
 }

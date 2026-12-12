@@ -2,8 +2,8 @@
 /* Sandbox Meridian: rámeček rádia kolem skutečné aplikace Meridian (složka app/ = stav rádia, navrh/app/ = návrh ke schválení),
    lišta sandboxu, odeslání změn Claudovi, aktualizace a schválení návrhu. Vzor: Sandbox Dash 407. */
 
-const SBX_VERSION = '5.4.1';   // vždy stejné číslo jako Meridian v rádiu
-const SBX_BUILD = 2;           // skryté sestavení: zvýšit při změně jen v sandboxu (spolu s build ve version.json)
+const SBX_VERSION = '6.0.0';   // vždy stejné číslo jako Meridian v rádiu
+const SBX_BUILD = 1;           // skryté sestavení: zvýšit při změně jen v sandboxu (spolu s build ve version.json)
 const SANDBOX_REPO = 'panKubaHunana/Sandbox-Meridian';
 const RADIO_REPO = 'panKubaHunana/Meridian-407';
 const SCREEN_W = 768, SCREEN_H = 1024, WIN_H = 710, TOP_BAR = 160, BOTTOM_BAR = 154;
