@@ -3,7 +3,7 @@
    lišta sandboxu, odeslání změn Claudovi, aktualizace a schválení návrhu. Vzor: Sandbox Dash 407. */
 
 const SBX_VERSION = '5.2.0';   // vždy stejné číslo jako Meridian v rádiu
-const SBX_BUILD = 1;           // skryté sestavení: zvýšit při změně jen v sandboxu (spolu s build ve version.json)
+const SBX_BUILD = 2;           // skryté sestavení: zvýšit při změně jen v sandboxu (spolu s build ve version.json)
 const SANDBOX_REPO = 'panKubaHunana/Sandbox-Meridian';
 const RADIO_REPO = 'panKubaHunana/Meridian-407';
 const SCREEN_W = 768, SCREEN_H = 1024, WIN_H = 710, TOP_BAR = 160, BOTTOM_BAR = 154;
@@ -48,8 +48,31 @@ function layoutStage() {
 }
 
 /* ---------- Lišty výrobce (firmware QF – Meridian je neovládá, jen tlačítka Domů / Zpět posílají událost) ---------- */
+// 5.3.0: od této verze kreslí horní lištu Meridian sám (služba přístupnosti, BarService.kt) – 6 tlačítek ve stylu Domů,
+// pozadí podle Nastavení › Vzhled aplikace › Pozadí, tapeta navazuje na obrazovku pod lištou (stejný výpočet jako v BarService).
+const MBAR = [['apps', '#B07CFF', '<path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/>', 'Aplikace'], ['home', '#C9D2DD', '<path d="M4 11.5L12 4.5l8 7M6.5 9.5V19h11V9.5"/>', 'Domů'],
+  ['prev', '#FF4E8A', '<path d="M6 5v14M18 5l-9 7 9 7z"/>', 'Předchozí skladba'], ['next', '#FF4E8A', '<path d="M18 5v14M6 5l9 7-9 7z"/>', 'Další skladba'],
+  ['aset', '#2ED3C9', '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>', 'Nastavení Androidu'],
+  ['back', '#4FA3FF', '<path d="M10 5L4 11l6 6M4 11h11a5 5 0 010 10h-3"/>', 'Zpět']];
+function renderMeridianBar(tb) {
+  if (tb.dataset.m !== '1') {
+    tb.dataset.m = '1';
+    tb.innerHTML = '<div class="mbar">' + MBAR.map(([k, c, ic, n]) => `<button class="mdk" type="button" data-mk="${k}" style="--c:${c}" title="${n}" aria-label="${n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></button>`).join('') + '</div>';
+    tb.onclick = e => {
+      const b = e.target.closest('[data-mk]'); if (!b) return; const k = b.dataset.mk, M = api();
+      if (k === 'apps' || k === 'home' || k === 'back') { if (M) M.key(k); }
+      else toast({ prev: 'V autě: předchozí skladba (YouTube Music)', next: 'V autě: další skladba (YouTube Music)', aset: 'V autě: otevře Nastavení Androidu' }[k]);
+    };
+  }
+  const M = api(), bg = (M && M.set && M.set().bg) || 'kov';
+  tb.className = 'mb-' + bg;
+  if (bg === 'kov') tb.style.backgroundImage = `linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,0)),url(${APP_DIR}assets/wallpaper.jpg)`; else tb.style.backgroundImage = '';
+}
 function renderBars() {
   $('radio').classList.toggle('nobars', !prefs.bars);
+  const tb = $('topbar');
+  if (appVer && cmpVer(appVer, '5.3.0') >= 0) { renderMeridianBar(tb); return; }
+  if (tb.dataset.m) { delete tb.dataset.m; tb.className = ''; tb.style.backgroundImage = ''; tb.onclick = null; }
   const t = new Date().toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit' });
   $('topbar').innerHTML = `<div class="status"><span class="mi">battery_charging_full</span><span>12,7V</span><span class="mi">volume_up</span><span style="margin-left:-10px">2</span><span>${t}</span>` +
     `<div class="r"><span class="mi">bluetooth</span><span style="font-size:13px;line-height:12px;text-align:center">4G<br>⇅</span><span class="mi">signal_cellular_alt</span><span class="mi">battery_full</span><span class="mi">sd_storage</span></div></div>` +
@@ -311,6 +334,7 @@ async function init() {
   addEventListener('orientationchange', () => setTimeout(layoutStage, 300));
   try { appVer = (await (await fetch(APP_DIR + 'version.json?t=' + Date.now(), { cache: 'no-store' })).json()).version; } catch (e) { /* offline */ }
   loadApp();
+  renderBars();
   renderSandboxBar(true);
   if (localStorage.getItem('msbx.changelog')) {
     localStorage.removeItem('msbx.changelog');
