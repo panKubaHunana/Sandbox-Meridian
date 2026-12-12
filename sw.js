@@ -1,5 +1,5 @@
 /* Offline režim sandboxu Meridian. Soubory se berou ze sítě, bez sítě z paměti. Aplikace v app/ a navrh/app/ má vlastní service worker. */
-const CACHE = 'msbx-shell-5.2.0-b2';
+const CACHE = 'msbx-shell-5.3.0-b1';
 const FILES = ['./', 'index.html', 'sandbox.css', 'sandbox.js', 'version.json', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/material-icons.woff2', 'fonts/roboto-latin-400-normal.woff2', 'fonts/roboto-latin-500-normal.woff2', 'fonts/roboto-latin-ext-400-normal.woff2', 'fonts/roboto-latin-ext-500-normal.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
