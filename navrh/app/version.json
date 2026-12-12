@@ -1,0 +1,10 @@
+{
+  "app": "Meridian",
+  "version": "5.3.1",
+  "date": "2026-12-12",
+  "notes": [
+    "Domů: místo panelu Jízda jsou hodiny a počasí, rychloměr ukazuje větší rychlost a limit",
+    "Domů: rychlá volba vlevo je celá zelená",
+    "Domů: pět tlačítek dole je o kousek menší, panely jsou vyšší"
+  ]
+}
